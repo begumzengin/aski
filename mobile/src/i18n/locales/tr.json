@@ -1,0 +1,79 @@
+{
+    "common": {
+        "loading": "Yükleniyor...",
+        "error": "Hata",
+        "save": "Kaydet",
+        "cancel": "İptal",
+        "delete": "Sil",
+        "edit": "Düzenle",
+        "add": "Ekle",
+        "search": "Ara",
+        "filter": "Filtrele",
+        "all": "Tümü",
+        "confirm": "Onayla"
+    },
+    "auth": {
+        "login": "Giriş Yap",
+        "register": "Kayıt Ol",
+        "logout": "Çıkış Yap",
+        "email": "E-posta",
+        "password": "Şifre",
+        "name": "İsim",
+        "loginButton": "Giriş Yap",
+        "registerButton": "Hesap Oluştur",
+        "alreadyHaveAccount": "Zaten hesabınız var mı?",
+        "dontHaveAccount": "Hesabınız yok mu?",
+        "loginError": "Geçersiz e-posta veya şifre",
+        "registerError": "Hesap oluşturulamadı"
+    },
+    "wardrobe": {
+        "title": "Dolabım",
+        "addClothes": "Kıyafet Ekle",
+        "clothesDetails": "Kıyafet Detayları",
+        "name": "İsim",
+        "category": "Kategori",
+        "price": "Fiyat",
+        "purchaseDate": "Satın Alma Tarihi",
+        "tags": "Etiketler",
+        "addTag": "Etiket ekle",
+        "selectImage": "Görsel Seç",
+        "takePhoto": "Fotoğraf Çek",
+        "chooseFromLibrary": "Galeriden Seç",
+        "deleteConfirm": "Bu öğeyi silmek istediğinize emin misiniz?",
+        "categories": {
+            "TOP": "Üst",
+            "BOTTOM": "Alt",
+            "OUTERWEAR": "Dış Giyim",
+            "SHOES": "Ayakkabı",
+            "BAG": "Çanta"
+        }
+    },
+    "daily": {
+        "title": "Günlük",
+        "addOutfit": "Kombin Ekle",
+        "selectDate": "Tarih Seç",
+        "selectClothes": "Kıyafet Seç",
+        "outfitDetails": "Kombin Detayları",
+        "noOutfits": "Bu tarih için kombin yok",
+        "createFirst": "İlk kombinini oluştur!"
+    },
+    "statistics": {
+        "title": "İstatistikler",
+        "overview": "Genel Bakış",
+        "totalClothes": "Toplam Kıyafet",
+        "totalOutfits": "Toplam Kombin",
+        "totalWears": "Toplam Giyim",
+        "averagePerOutfit": "Kombin Başına Ortalama",
+        "mostWorn": "En Çok Giyilen",
+        "leastWorn": "En Az Giyilen",
+        "byCategory": "Kategorilere Göre",
+        "wearCount": "Giyim Sayısı",
+        "times": "kez",
+        "period": {
+            "daily": "Günlük",
+            "monthly": "Aylık",
+            "yearly": "Yıllık",
+            "allTime": "Tüm Zamanlar"
+        }
+    }
+}

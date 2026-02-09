@@ -1,0 +1,104 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String        @id @default(uuid())
+  email        String        @unique
+  password     String
+  name         String
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  
+  clothes      Clothes[]
+  tags         Tag[]
+  dailyOutfits DailyOutfit[]
+
+  @@map("users")
+}
+
+enum ClothesCategory {
+  TOP
+  BOTTOM
+  OUTERWEAR
+  SHOES
+  BAG
+}
+
+model Clothes {
+  id           String           @id @default(uuid())
+  userId       String
+  name         String
+  category     ClothesCategory
+  price        Float?
+  purchaseDate DateTime?
+  imageUrl     String?
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+  
+  user         User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tags         ClothesTag[]
+  outfitItems  DailyOutfitItem[]
+
+  @@map("clothes")
+  @@index([userId])
+  @@index([category])
+}
+
+model Tag {
+  id        String       @id @default(uuid())
+  userId    String
+  name      String
+  createdAt DateTime     @default(now())
+  
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  clothes   ClothesTag[]
+
+  @@unique([userId, name])
+  @@map("tags")
+  @@index([userId])
+}
+
+model ClothesTag {
+  clothesId String
+  tagId     String
+  
+  clothes   Clothes @relation(fields: [clothesId], references: [id], onDelete: Cascade)
+  tag       Tag     @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([clothesId, tagId])
+  @@map("clothes_tags")
+}
+
+model DailyOutfit {
+  id        String            @id @default(uuid())
+  userId    String
+  date      DateTime          @db.Date
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+  
+  user      User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items     DailyOutfitItem[]
+
+  @@map("daily_outfits")
+  @@index([userId, date])
+}
+
+model DailyOutfitItem {
+  dailyOutfitId String
+  clothesId     String
+  
+  dailyOutfit   DailyOutfit @relation(fields: [dailyOutfitId], references: [id], onDelete: Cascade)
+  clothes       Clothes     @relation(fields: [clothesId], references: [id], onDelete: Cascade)
+
+  @@id([dailyOutfitId, clothesId])
+  @@map("daily_outfit_items")
+}

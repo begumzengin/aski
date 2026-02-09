@@ -1,0 +1,79 @@
+{
+    "common": {
+        "loading": "Loading...",
+        "error": "Error",
+        "save": "Save",
+        "cancel": "Cancel",
+        "delete": "Delete",
+        "edit": "Edit",
+        "add": "Add",
+        "search": "Search",
+        "filter": "Filter",
+        "all": "All",
+        "confirm": "Confirm"
+    },
+    "auth": {
+        "login": "Login",
+        "register": "Register",
+        "logout": "Logout",
+        "email": "Email",
+        "password": "Password",
+        "name": "Name",
+        "loginButton": "Sign In",
+        "registerButton": "Create Account",
+        "alreadyHaveAccount": "Already have an account?",
+        "dontHaveAccount": "Don't have an account?",
+        "loginError": "Invalid email or password",
+        "registerError": "Failed to create account"
+    },
+    "wardrobe": {
+        "title": "Wardrobe",
+        "addClothes": "Add Clothes",
+        "clothesDetails": "Clothes Details",
+        "name": "Name",
+        "category": "Category",
+        "price": "Price",
+        "purchaseDate": "Purchase Date",
+        "tags": "Tags",
+        "addTag": "Add tag",
+        "selectImage": "Select Image",
+        "takePhoto": "Take Photo",
+        "chooseFromLibrary": "Choose from Library",
+        "deleteConfirm": "Are you sure you want to delete this item?",
+        "categories": {
+            "TOP": "Top",
+            "BOTTOM": "Bottom",
+            "OUTERWEAR": "Outerwear",
+            "SHOES": "Shoes",
+            "BAG": "Bag"
+        }
+    },
+    "daily": {
+        "title": "Daily Outfits",
+        "addOutfit": "Add Outfit",
+        "selectDate": "Select Date",
+        "selectClothes": "Select Clothes",
+        "outfitDetails": "Outfit Details",
+        "noOutfits": "No outfits for this date",
+        "createFirst": "Create your first outfit!"
+    },
+    "statistics": {
+        "title": "Statistics",
+        "overview": "Overview",
+        "totalClothes": "Total Clothes",
+        "totalOutfits": "Total Outfits",
+        "totalWears": "Total Wears",
+        "averagePerOutfit": "Average per Outfit",
+        "mostWorn": "Most Worn",
+        "leastWorn": "Least Worn",
+        "byCategory": "By Category",
+        "wearCount": "Wear Count",
+        "times": "times",
+        "period": {
+            "daily": "Daily",
+            "monthly": "Monthly",
+            "yearly": "Yearly",
+            "allTime": "All Time"
+        }
+    }
+}

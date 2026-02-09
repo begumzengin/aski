@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: aski-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: aski_user
+      POSTGRES_PASSWORD: aski_password
+      POSTGRES_DB: aski_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - aski-network
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: aski-pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@aski.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+    networks:
+      - aski-network
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  aski-network:
+    driver: bridge
