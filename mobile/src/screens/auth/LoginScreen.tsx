@@ -20,6 +20,26 @@ const LoginScreen = ({ navigation }: any) => {
 
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [emailError, setEmailError] = useState('');
+
+    // Email validation regex
+    const isValidEmail = (email: string) => {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(email);
+    };
+
+    // Validate email on change
+    const handleEmailChange = (value: string) => {
+        setEmail(value);
+        if (value && !isValidEmail(value)) {
+            setEmailError(t('auth.invalidEmail'));
+        } else {
+            setEmailError('');
+        }
+    };
+
+    // Check if form is valid
+    const isFormValid = email && password && isValidEmail(email);
 
     const loginMutation = useMutation({
         mutationFn: authApi.login,
@@ -37,6 +57,10 @@ const LoginScreen = ({ navigation }: any) => {
     const handleLogin = () => {
         if (!email || !password) {
             Alert.alert(t('common.error'), 'Please fill in all fields');
+            return;
+        }
+        if (!isValidEmail(email)) {
+            Alert.alert(t('common.error'), t('auth.invalidEmail'));
             return;
         }
         loginMutation.mutate({ email, password });
@@ -59,12 +83,16 @@ const LoginScreen = ({ navigation }: any) => {
                     <TextInput
                         label={t('auth.email')}
                         value={email}
-                        onChangeText={setEmail}
+                        onChangeText={handleEmailChange}
                         mode="outlined"
                         keyboardType="email-address"
                         autoCapitalize="none"
                         style={styles.input}
+                        error={!!emailError}
                     />
+                    {emailError ? (
+                        <Text style={styles.errorText}>{emailError}</Text>
+                    ) : null}
 
                     <TextInput
                         label={t('auth.password')}
@@ -79,7 +107,7 @@ const LoginScreen = ({ navigation }: any) => {
                         mode="contained"
                         onPress={handleLogin}
                         loading={loginMutation.isPending}
-                        disabled={loginMutation.isPending}
+                        disabled={loginMutation.isPending || !isFormValid}
                         style={styles.button}
                     >
                         {t('auth.loginButton')}
@@ -121,6 +149,13 @@ const styles = StyleSheet.create({
     },
     input: {
         marginBottom: 15
+    },
+    errorText: {
+        color: '#d32f2f',
+        fontSize: 12,
+        marginTop: -10,
+        marginBottom: 10,
+        marginLeft: 12
     },
     button: {
         marginTop: 10,

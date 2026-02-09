@@ -20,6 +20,26 @@ const RegisterScreen = ({ navigation }: any) => {
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [emailError, setEmailError] = useState('');
+
+    // Email validation regex
+    const isValidEmail = (email: string) => {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(email);
+    };
+
+    // Validate email on change
+    const handleEmailChange = (value: string) => {
+        setEmail(value);
+        if (value && !isValidEmail(value)) {
+            setEmailError(t('auth.invalidEmail'));
+        } else {
+            setEmailError('');
+        }
+    };
+
+    // Check if form is valid
+    const isFormValid = name && email && password && isValidEmail(email);
 
     const registerMutation = useMutation({
         mutationFn: authApi.register,
@@ -37,6 +57,10 @@ const RegisterScreen = ({ navigation }: any) => {
     const handleRegister = () => {
         if (!name || !email || !password) {
             Alert.alert(t('common.error'), 'Please fill in all fields');
+            return;
+        }
+        if (!isValidEmail(email)) {
+            Alert.alert(t('common.error'), t('auth.invalidEmail'));
             return;
         }
         registerMutation.mutate({ name, email, password });
@@ -67,12 +91,16 @@ const RegisterScreen = ({ navigation }: any) => {
                     <TextInput
                         label={t('auth.email')}
                         value={email}
-                        onChangeText={setEmail}
+                        onChangeText={handleEmailChange}
                         mode="outlined"
                         keyboardType="email-address"
                         autoCapitalize="none"
                         style={styles.input}
+                        error={!!emailError}
                     />
+                    {emailError ? (
+                        <Text style={styles.errorText}>{emailError}</Text>
+                    ) : null}
 
                     <TextInput
                         label={t('auth.password')}
@@ -87,7 +115,7 @@ const RegisterScreen = ({ navigation }: any) => {
                         mode="contained"
                         onPress={handleRegister}
                         loading={registerMutation.isPending}
-                        disabled={registerMutation.isPending}
+                        disabled={registerMutation.isPending || !isFormValid}
                         style={styles.button}
                     >
                         {t('auth.registerButton')}
@@ -129,6 +157,13 @@ const styles = StyleSheet.create({
     },
     input: {
         marginBottom: 15
+    },
+    errorText: {
+        color: '#d32f2f',
+        fontSize: 12,
+        marginTop: -10,
+        marginBottom: 10,
+        marginLeft: 12
     },
     button: {
         marginTop: 10,
